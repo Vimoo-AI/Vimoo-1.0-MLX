@@ -1,0 +1,2 @@
+include README.md THIRD_PARTY_NOTICES.md LICENSE
+recursive-include THIRD_PARTY_LICENSES *.txt

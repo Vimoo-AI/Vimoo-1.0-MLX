@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vimoo-mlx"
+version = "0.2.0.dev0"
+description = "Vimoo Lite TI2V Distilled inference with MLX"
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE", "THIRD_PARTY_NOTICES.md", "THIRD_PARTY_LICENSES/*"]
+requires-python = ">=3.11"
+dependencies = [
+    "mlx==0.32.2",
+    "numpy>=2.0",
+    "tokenizers>=0.22",
+    "huggingface-hub==1.0.1",
+    # Hub 1.0.1's CLI uses Click types; newer Typer vendors an incompatible API.
+    "typer-slim>=0.16,<0.22",
+    "Pillow>=10",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.6", "build>=1"]
+
+[project.scripts]
+vimoo-mlx = "vimoo_mlx.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["vimoo_mlx*"]
+
+[tool.setuptools.package-data]
+vimoo_mlx = ["metal/*.metal", "metal/*.h"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F"]

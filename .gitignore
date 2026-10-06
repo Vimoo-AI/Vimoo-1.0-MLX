@@ -1,0 +1,12 @@
+/.venv/
+/.cache/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+/build/
+/dist/
+/models/
+/runs/
+/tmp/
+*.mp4*
