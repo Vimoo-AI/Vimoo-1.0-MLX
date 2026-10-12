@@ -27,9 +27,9 @@ and `ffmpeg` for MP4 output. The installation includes MLX 0.32.2.
 Run these commands from this repository's directory:
 
 ```bash
-python3.11 -m venv .venv
+python3 -m venv .venv
 source .venv/bin/activate
-python -m pip install -e .
+python3 -m pip install -e .
 ```
 
 See the [MLX installation requirements](https://ml-explore.github.io/mlx/build/html/install.html).
@@ -121,10 +121,10 @@ The Prompt Guide describes automatic prompt enhancement in the hosted service. L
 
 ## 🧪 Local Checks
 
-Install development dependencies with `python -m pip install -e '.[dev]'`.
+Install development dependencies with `python3 -m pip install -e '.[dev]'`.
 
 ```bash
-python -m pytest tests -q
+python3 -m pytest tests -q
 ruff check vimoo_mlx tests
 ruff format --check vimoo_mlx tests
 ```
