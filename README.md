@@ -4,7 +4,7 @@
 [![Hugging Face](https://img.shields.io/badge/HuggingFace-Vimoo--AI-orange?logo=huggingface)](https://huggingface.co/Vimoo-AI)
 [![Vimoo-1.0](https://img.shields.io/badge/Vimoo--1.0-Repo-blue?logo=github)](https://github.com/Vimoo-AI/Vimoo-1.0)
 [![ComfyUI-Vimoo](https://img.shields.io/badge/ComfyUI--Vimoo-Repo-blue?logo=github)](https://github.com/Vimoo-AI/ComfyUI-Vimoo)
-[![Paper](https://img.shields.io/badge/Paper-arXiv-B31B1B?logo=arxiv)](https://arxiv.org/abs/TBD)
+[![Tech Report](https://img.shields.io/badge/Tech%20Report-Vimoo-red)](https://vimoo.ai/research)
 
 Vimoo-1.0-MLX runs **Vimoo-1.0-Lite TI2V Distilled** on Apple Silicon, using the weights in **Vimoo-1.0-Lite-MLX**. One model generates a video from text or animates a reference image. It reads the downloaded safetensors directly; no conversion is needed.
 
