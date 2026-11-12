@@ -6,7 +6,7 @@
 [![ComfyUI-Vimoo](https://img.shields.io/badge/ComfyUI--Vimoo-Repo-blue?logo=github)](https://github.com/Vimoo-AI/ComfyUI-Vimoo)
 [![Tech Report](https://img.shields.io/badge/Tech%20Report-Vimoo-red)](https://vimoo.ai/research)
 
-Vimoo-1.0-MLX runs **Vimoo-1.0-Lite TI2V Distilled** on Apple Silicon, using the weights in **Vimoo-1.0-Lite-MLX**. One model generates a video from text or animates a reference image. It reads the downloaded safetensors directly; no conversion is needed.
+Vimoo-1.0-MLX runs **Vimoo-1.0-Lite TI2V Distilled** on Apple Silicon, using the weights in **Vimoo-1.0-Lite-MLX**. One model generates a video from text or animates a reference image. It reads safetensors directly.
 
 See the [Vimoo 1.0 repository](https://github.com/Vimoo-AI/Vimoo-1.0) for the model family, online API, system overview, architecture and evaluation.
 
@@ -37,10 +37,23 @@ See the [MLX installation requirements](https://ml-explore.github.io/mlx/build/h
 ### Download weights
 
 Download [Vimoo-AI/Vimoo-1.0-Lite-MLX](https://huggingface.co/Vimoo-AI/Vimoo-1.0-Lite-MLX)
-with its configs, distilled adapter and bundled Glyph encoder/tokenizer:
+with its configuration files and distilled adapter:
 
 ```bash
 hf download Vimoo-AI/Vimoo-1.0-Lite-MLX --local-dir ./models/Vimoo-1.0-Lite-MLX
+```
+
+
+#### ByT5 encoder
+
+Vimoo uses [Glyph-SDXL-v2](https://huggingface.co/nlpcvcode/Glyph-SDXL-v2) as its ByT5 encoder. Download the encoder and the base ByT5 configuration and tokenizer, then convert the files for inference:
+
+```bash
+hf download nlpcvcode/Glyph-SDXL-v2 --revision a5aac7f492e85819208e7ed14aa4402d9c0b1b65 --include "checkpoints/byt5_model.pt" "assets/color_idx.json" "assets/multilingual_10-lang_idx.json" --local-dir ./glyph-source/Glyph-SDXL-v2
+hf download google/byt5-small --revision 68377bdc18a2ffec8a0533fef03b1c513a4dd49d --include "config.json" "tokenizer_config.json" "special_tokens_map.json" --local-dir ./glyph-source/byt5-small
+python3 -m venv .venv-glyph
+.venv-glyph/bin/python -m pip install "torch>=2.6" "transformers==4.57.1" safetensors
+.venv-glyph/bin/python tools/convert_byt5.py --source-dir ./glyph-source/Glyph-SDXL-v2 --base-dir ./glyph-source/byt5-small --output ./models/Vimoo-1.0-Lite-MLX --format diffusers
 ```
 
 ### Generate video

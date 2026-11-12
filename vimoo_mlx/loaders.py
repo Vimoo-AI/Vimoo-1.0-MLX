@@ -181,6 +181,12 @@ class ModelBundle:
         started = time.monotonic()
         self.root = Path(model).expanduser()
         self.index = read_json(self.root / "modular_model_index.json")
+        glyph_files = ("text_encoder_2/model.safetensors", "tokenizer_2/tokenizer_config.json")
+        if any(not (self.root / name).is_file() for name in glyph_files):
+            raise ModelError(
+                "Download and convert the ByT5 encoder before loading this model. "
+                "See README Download weights and run convert_byt5.py with --format diffusers."
+            )
         self.recipe = distilled_recipe(self.root, self.index)
         base, self.adapter, config, self.identities = local_release(self.root, self.index, self.recipe)
         self.adapter_scale = self.recipe["adapter"]["effective_scale"]
